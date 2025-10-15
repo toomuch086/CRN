@@ -32,6 +32,9 @@ conda env create --file CRN.yaml
 conda activate CRN
 
 # install dependencies
+# For H100 (sm_90) support, use PyTorch 2.0+ with CUDA 11.8 or later:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+# For older GPUs, use:
 pip install torch==1.9.1+cu111 torchvision==0.10.1+cu111 -f https://download.pytorch.org/whl/torch_stable.html
 pip install pytorch-lightning==1.6.0
 mim install mmcv==1.6.0

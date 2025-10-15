@@ -22,11 +22,7 @@ def make_cuda_ext(name,
     if torch.cuda.is_available() or os.getenv('FORCE_CUDA', '0') == '1':
         define_macros += [('WITH_CUDA', None)]
         extension = CUDAExtension
-        extra_compile_args['nvcc'] = extra_args + [
-            '-D__CUDA_NO_HALF_OPERATORS__',
-            '-D__CUDA_NO_HALF_CONVERSIONS__',
-            '-D__CUDA_NO_HALF2_OPERATORS__',
-        ]
+        extra_compile_args['nvcc'] = extra_args
         sources += sources_cuda
     else:
         print('Compiling {} without CUDA'.format(name))
